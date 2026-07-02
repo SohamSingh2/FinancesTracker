@@ -1,0 +1,21 @@
+{
+  "name": "personal-finance-investment-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack personal finance and investment analyzer with ML forecasting and AI-generated insights.",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+    "install:all": "npm install --workspaces",
+    "build": "npm run build --workspace frontend",
+    "lint": "npm run lint --workspace frontend && npm run lint --workspace backend",
+    "start:backend": "npm run start --workspace backend",
+    "start:ml": "cd ml-service && uvicorn main:app --reload --port 8000"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
